@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff9ee;
+    color: #142b1e;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fff9ee;
+  }
+}
+
+/* ============================================================
+   MANDATORY EDITORIAL SCROLL REVEAL SYSTEM
+   Initial: translateY(45px), opacity: 0.5
+   Transition: delay 180ms (+stagger), duration 720ms,
+               cubic-bezier(0.22, 1, 0.36, 1)
+   Final: translateY(0), opacity: 1
+   Uses transform & opacity only -> zero layout shift.
+   ============================================================ */
+.reveal-item {
+  opacity: 0.5;
+  transform: translate3d(0, 45px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 720ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 180ms);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Organic Hero Liquid Morphing & Floating */
+@keyframes liquidMorph {
+  0%,
+  100% {
+    border-radius: 44% 56% 58% 42% / 46% 40% 60% 54%;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    border-radius: 56% 44% 40% 60% / 52% 60% 40% 48%;
+    transform: translate3d(6px, -10px, 0) scale(1.025);
+  }
+  66% {
+    border-radius: 40% 60% 52% 48% / 58% 44% 56% 42%;
+    transform: translate3d(-5px, 6px, 0) scale(0.985);
+  }
+}
+
+@keyframes floatFruitSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(3deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-liquid-morph {
+  animation: liquidMorph 11s ease-in-out infinite;
+}
+
+.animate-float-fruit {
+  animation: floatFruitSlow 6.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff9ee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffc627;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
+/* Accessibility: honor prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .animate-liquid-morph,
+  .animate-float-fruit,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
